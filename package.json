@@ -3,7 +3,7 @@
   "displayName": "GlowLang",
   "description": "Syntax highlighting and file icons for the GlowLang programming language (.gl, .glow, .glang)",
   "version": "1.0.0",
-  "publisher": "glowlang",
+  "publisher": "Kenyka",
   "icon": "icons/icon.png",
   "scripts": {
     "build:vsix": "npx @vscode/vsce package --allow-missing-repository --skip-license"

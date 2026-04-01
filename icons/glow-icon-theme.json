@@ -1,0 +1,12 @@
+{
+  "iconDefinitions": {
+    "glow-file": {
+      "iconPath": "./icon.png"
+    }
+  },
+  "fileExtensions": {
+    "gl": "glow-file",
+    "glow": "glow-file",
+    "glang": "glow-file"
+  }
+}

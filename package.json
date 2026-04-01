@@ -1,0 +1,46 @@
+{
+  "name": "glowlang",
+  "displayName": "GlowLang",
+  "description": "Syntax highlighting and file icons for the GlowLang programming language (.gl, .glow, .glang)",
+  "version": "1.0.0",
+  "publisher": "glowlang",
+  "icon": "icons/icon.png",
+  "scripts": {
+    "build:vsix": "npx @vscode/vsce package --allow-missing-repository --skip-license"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "glowlang",
+        "aliases": ["GlowLang", "glow", "glowlang"],
+        "extensions": [".gl", ".glow", ".glang"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/icon.png",
+          "dark": "./icons/icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "glowlang",
+        "scopeName": "source.glow",
+        "path": "./syntaxes/glow.tmLanguage.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "glowlang-icons",
+        "label": "GlowLang Icons",
+        "path": "./icons/glow-icon-theme.json"
+      }
+    ]
+  }
+}

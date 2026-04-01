@@ -1,0 +1,161 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "GlowLang",
+  "scopeName": "source.glow",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#imports" },
+    { "include": "#keywords" },
+    { "include": "#function-definition" },
+    { "include": "#function-call" },
+    { "include": "#module-access" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#constants" },
+    { "include": "#variables" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.glow",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "imports": {
+      "patterns": [
+        {
+          "match": "(@)(import)\\s+(\"[^\"]*\")\\s+(as)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.control.import.glow" },
+            "2": { "name": "keyword.control.import.glow" },
+            "3": { "name": "string.quoted.double.glow" },
+            "4": { "name": "keyword.control.import.glow" },
+            "5": { "name": "entity.name.namespace.glow" }
+          }
+        }
+      ]
+    },
+    "function-definition": {
+      "patterns": [
+        {
+          "match": "\\b(func)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.function.glow" },
+            "2": { "name": "entity.name.function.glow" }
+          }
+        }
+      ]
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "entity.name.function.call.glow" }
+          }
+        }
+      ]
+    },
+    "module-access": {
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\.([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "entity.name.namespace.glow" },
+            "2": { "name": "variable.other.property.glow" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.glow",
+          "match": "\\b(if|elif|else|for|to|step|while|end|return|continue|break)\\b"
+        },
+        {
+          "name": "keyword.declaration.glow",
+          "match": "\\b(var|func)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.glow",
+          "match": "\\b(and|or|not)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.glow",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.glow",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.glow",
+          "match": "\\b[0-9]+\\.[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.glow",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.glow",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.glow",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.glow",
+          "match": "\\+|-|\\*|/|\\^"
+        },
+        {
+          "name": "keyword.operator.arrow.glow",
+          "match": "->"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.true.glow",
+          "match": "\\b(true|TRUE)\\b"
+        },
+        {
+          "name": "constant.language.boolean.false.glow",
+          "match": "\\b(false|FALSE)\\b"
+        },
+        {
+          "name": "constant.language.null.glow",
+          "match": "\\b(null|NULL)\\b"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.glow",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}

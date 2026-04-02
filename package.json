@@ -2,7 +2,7 @@
   "name": "glowlang",
   "displayName": "GlowLang",
   "description": "Syntax highlighting and file icons for the GlowLang programming language (.gl, .glow, .glang)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "Kenyka",
   "icon": "icons/icon.png",
   "scripts": {
